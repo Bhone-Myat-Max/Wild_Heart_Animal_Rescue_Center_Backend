@@ -44,14 +44,16 @@ class RescueCase extends Model
     //     return $this->hasMany(RescueAssignment::class);
     // }
 
-    // public function staff()
-    // {
-    //     return $this->belongsToMany(User::class, );
 
-    // }
     public function users()
     {
         return $this->belongsToMany(User::class, 'rescue_assignments')
             ->withTimestamps();
+    }
+
+     public function animals():hasMany
+    {
+        return $this->hasMany(Animal::class, );
+
     }
 }

@@ -15,7 +15,7 @@ class RescueCaseController extends BaseController
      */
     public function index()
     {
-        $rescueCase = RescueCase::get();
+        $rescueCase = RescueCase::with('users')->get();
         if (!$rescueCase) {
             return $this->error("rescueCase not found", [], 404);
         }

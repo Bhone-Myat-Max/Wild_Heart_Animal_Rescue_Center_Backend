@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('estimated_age');
             $table->string('health_status');
             $table->foreignId('rescue_id');
-            $table->date('rescue_date');
             $table->string('current_status'); // rescued, under_treatment, adopted
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

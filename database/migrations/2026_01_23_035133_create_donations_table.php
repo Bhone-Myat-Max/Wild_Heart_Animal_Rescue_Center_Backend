@@ -14,10 +14,12 @@ return new class extends Migration
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('amount');
+            $table->integer('amount');
             $table->string('email');
             $table->string('phone');
-            $table->string('purpose');
+            // $table->foreignId('rescue_mission_id')->nullable()->constrained()->nullOnDelete();
+            // $table->string('purpose');
+            $table->enum('purpose', ['Food & Nutrition', 'Medical Care', 'Habitat Construction', 'General Fund', 'Other'])->default('General Fund');
             $table->text('image')->nullable();
             $table->timestamps();
         });

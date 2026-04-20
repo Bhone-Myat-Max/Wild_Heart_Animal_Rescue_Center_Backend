@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Models\RescueCase;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Models\RescueAssignment;
-use App\Models\RescueCase;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\API\BaseController;
+
 
 class RescueAssignController extends BaseController
 {
@@ -22,7 +24,9 @@ class RescueAssignController extends BaseController
 
     # Store RescueAssignment
     public function store(Request $request)
+
     {
+
          $validation = Validator::make($request->all(), [
             'rescue_case_id' => 'required|integer|exists:rescue_cases,id',
             'user_id' => 'required|integer|exists:users,id',
@@ -57,6 +61,9 @@ class RescueAssignController extends BaseController
     public function update(Request $request, string $id)
     {
 
+    // dd($request->all());
+
+
         $validation = Validator::make($request->all(), [
             'assignees' => 'required|array',
             'assignees.*' => 'exists:users,id',
@@ -65,6 +72,7 @@ class RescueAssignController extends BaseController
         if ($validation->fails()) {
             return $this->error("Validation Error", $validation->errors(), 422);
         }
+        Log::info($request);
 
     $data = $validation->validated();
     $assignees = $data['assignees'];

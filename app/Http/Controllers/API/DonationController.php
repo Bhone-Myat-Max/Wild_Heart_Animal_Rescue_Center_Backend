@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\API\BaseController;
+use App\Models\RescueMission;
 
 class DonationController extends BaseController
 {
@@ -16,13 +17,11 @@ class DonationController extends BaseController
      */
     public function index()
     {
-        $donation = Donation::get();
+        $donation = Donation::with('rescueMission')->get();
         if (!$donation) {
             return $this->error("donation not found", [], 404);
         }
         return $this->success($donation, "donation data Show successfully", 201);
-
-
     }
 
     /**
@@ -36,6 +35,7 @@ class DonationController extends BaseController
             'amount' => 'required|numeric',
             'email' => 'required|string',
             'phone' => 'required|string',
+            'rescue_mission_id' => 'nullable|integer|exists:rescue_missions,id',
             'purpose' => 'required|string',
             'image' => 'required',
         ]);
@@ -44,29 +44,41 @@ class DonationController extends BaseController
             return $this->error("Validation Error", $validation->errors(), 422);
         }
 
-        if ($request->hasFile('image'))
-        {
+        if ($request->hasFile('image')) {
             $imageName = time() . '.' . $request->image->extension();
 
             $request->image->move(public_path('DonationImages'), $imageName);
-
         }
+        $rescueMissionID = $request->rescue_mission_id;
+        $amount = $request->amount;
 
         $donation = Donation::create(
             [
-            'name' => $request->name,
-            'amount' => $request->amount,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'purpose' => $request->purpose,
-            'image' =>$imageName,
-        ]);
+                'name' => $request->name,
+                'amount' => $request->amount,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'rescue_mission_id' => $rescueMissionID,
+                'purpose' => $request->purpose,
+                'image' => $imageName,
+            ]
+        );
+
+
+        if ($rescueMissionID) {
+            $rescueMission = RescueMission::find($rescueMissionID);
+
+            if ($rescueMission) {
+                $rescueMission->increment('raised_amount', $amount);
+            }
+        }
+
+        $donation->load('rescueMission');
 
 
 
-     return $this->success($donation, "donation created successfully", 201);
 
-
+        return $this->success($donation, "donation created successfully", 201);
     }
 
     /**
@@ -74,8 +86,8 @@ class DonationController extends BaseController
      */
     public function show(string $id)
     {
-         $donation = Donation::find($id);
-         return $this->success($donation, "Each donation data Show successfully", 201);
+        $donation = Donation::find($id);
+        return $this->success($donation, "Each donation data Show successfully", 201);
     }
 
     /**
@@ -83,7 +95,7 @@ class DonationController extends BaseController
      */
     public function update(Request $request, string $id)
     {
-         $donation = Donation::find($id);
+        $donation = Donation::find($id);
 
         if (!$donation) {
             return $this->error("donation not found", [], 404);
@@ -103,12 +115,10 @@ class DonationController extends BaseController
             return $this->error("Validation Error", $validation->errors(), 422);
         }
 
-        if ($request->hasFile('image'))
-        {
+        if ($request->hasFile('image')) {
             $imageName = time() . '.' . $request->image->extension();
 
             $request->image->move(public_path('DonationImages'), $imageName);
-
         }
 
 
@@ -118,7 +128,7 @@ class DonationController extends BaseController
             'email' => $request->email,
             'phone' => $request->phone,
             'purpose' => $request->purpose,
-            'image' =>$imageName,
+            'image' => $imageName,
         ]);
 
 

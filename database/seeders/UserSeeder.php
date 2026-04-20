@@ -61,5 +61,8 @@ class UserSeeder extends Seeder
             User::create($data);
         }
 
+        // $user = User::find(2);
+        // $user->assignRole('Admin');
+
     }
 }

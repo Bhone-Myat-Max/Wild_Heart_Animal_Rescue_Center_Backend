@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('skill');
             $table->string('availability');
             $table->string('phone');
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

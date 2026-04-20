@@ -3,11 +3,14 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\RoleController;
 use App\Http\Controllers\API\UserController;
+use App\Http\Controllers\API\AnimalController;
 use App\Http\Controllers\API\DonationController;
 use App\Http\Controllers\Api\VolunteerController;
 use App\Http\Controllers\API\RescueCaseController;
 use App\Http\Controllers\API\RescueAssignController;
+use App\Http\Controllers\API\RescueMissionController;
 
 // Route::get('/ping', function () {
 //     return response()->json([
@@ -35,7 +38,11 @@ Route::delete('volunteers/{id}',[VolunteerController::class, 'delete']);
 Route::apiResource('/rescuecases', RescueCaseController::class);
 Route::apiResource('/donations', DonationController::class);
 Route::apiResource('/rescue_assign', RescueAssignController::class);
+Route::apiResource('/animals', AnimalController::class);
+Route::apiResource('/animals', AnimalController::class);
+Route::apiResource('/roles', RoleController::class);
 
 
-
-
+//RescueMission route
+Route::apiResource('/rescueMission', RescueMissionController::class);
+// Route::apiResource('/rescueMission', RescueMissionController::class);

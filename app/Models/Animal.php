@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\RescueCase;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 
 class Animal extends Model
 {
@@ -14,11 +17,12 @@ class Animal extends Model
         'health_status',
         'rescue_id',
         'current_status',
+        'image'
     ];
 
      public function rescue(): BelongsTo
     {
-        return $this->BelongsTo(RescueCase::class , 'rescue_id');
+        return $this->belongsTo(RescueCase::class ,'rescue_id');
     }
 
 }

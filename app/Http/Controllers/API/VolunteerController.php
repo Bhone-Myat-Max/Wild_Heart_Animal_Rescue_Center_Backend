@@ -5,9 +5,10 @@ namespace App\Http\Controllers\API;
 use App\Models\Volunteer;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\VolunteerResource;
+use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\API\BaseController;
 use App\Repositories\Volunteer\VolunteerRepositoryInterface;
-use Illuminate\Support\Facades\Validator;
 
 class VolunteerController extends BaseController
 {
@@ -21,7 +22,8 @@ class VolunteerController extends BaseController
     public function acceptedVolunteer()
     {
         $volunteerdata = $this->VolunteerRepository->acceptVolunteer();
-        return $this->success($volunteerdata, 'Volunteer data success', 200, count($volunteerdata));
+        $result = VolunteerResource::collection($volunteerdata);
+        return $this->success($result, 'Volunteer data success', 200, count($result));
 
     }
 
@@ -34,6 +36,40 @@ class VolunteerController extends BaseController
 
     public function store(Request $request)
     {
+
+
+        $validation = Validator::make($request->all(), [
+            'name' => 'required|string',
+            'skill' => 'required|string',
+            'availability' => 'required|string',
+            'phone' => 'required|string',
+            'status' => 'required|string',
+            'image' => 'required'
+        ]);
+
+        if ($validation->fails()) {
+            return $this->error("Validation Error", $validation->errors(), 422);
+        }
+         if ($request->hasFile('image'))
+        {
+            $imageName = time() . '.' . $request->image->extension();
+
+            $request->image->move(public_path('VolunteerImage'), $imageName);
+
+        }
+
+        $Volunteer = Volunteer::create(
+        [
+            'name' => $request->name,
+            'skill' => $request->skill,
+            'availability' => $request->availability,
+            'phone' => $request->phone,
+            'status' =>$request->status,
+            'image' =>$imageName,
+        ]);
+
+
+        return $this->success($Volunteer, "Volunteer updated successfully", 200);
 
     }
 

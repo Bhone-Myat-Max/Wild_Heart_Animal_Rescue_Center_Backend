@@ -14,7 +14,7 @@ class UserController extends BaseController
      */
     public function index()
     {
-        $User = User::get();
+        $User = User::with('roles')->get();
         return $this->success($User, "Successfully Specific User Data get", 200);
 
     }
