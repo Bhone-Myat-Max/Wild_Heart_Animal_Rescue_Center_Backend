@@ -13,6 +13,7 @@ class RescueCase extends Model
 
 
     protected $fillable = [
+        'case_number',
         'case_title',
         'reported_by',
         'location',
@@ -22,6 +23,24 @@ class RescueCase extends Model
         // 'reported_date',
         // 'completed_date',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            $latest = static::orderBy('case_number', 'desc')->lockForUpdate()->first();
+
+            if ($latest) {
+                $lastNumber = (int) explode('-', $latest->case_number)[2];
+                $nextNumber = $lastNumber + 1;
+            } else {
+                $nextNumber = 1;
+            }
+
+            $model->case_number = 'RC-' . date('Y') . '-' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+        });
+    }
 
     protected $casts = [
         'reported_date' => 'date',
@@ -51,9 +70,8 @@ class RescueCase extends Model
             ->withTimestamps();
     }
 
-     public function animals():hasMany
+    public function animals(): hasMany
     {
-        return $this->hasMany(Animal::class, );
-
+        return $this->hasMany(Animal::class,);
     }
 }

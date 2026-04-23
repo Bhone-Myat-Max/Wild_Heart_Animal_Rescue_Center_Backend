@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('volunteers', function (Blueprint $table) {
-            $table->text('status')->after('phone')->nullable();
+             $table->enum('status', ['Pending', 'Accepted'])->after('phone')->default('Pending');
         });
     }
 

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AnimalResource;
 use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Validation\Rule;
 
 class AnimalController extends BaseController
 {
@@ -17,10 +17,10 @@ class AnimalController extends BaseController
     public function index()
     {
         $animal = Animal::with('rescue')->get();
-         if (!$animal) {
-            return $this->error("donation not found", [], 404);
-        }
-         $result = AnimalResource::collection($animal);
+        // if (!$animal) {
+        //     return $this->error("donation not found", [], 404);
+        // }
+        $result = AnimalResource::collection($animal);
         return $this->success($result, "animal data Show successfully", 201);
     }
 
@@ -29,14 +29,17 @@ class AnimalController extends BaseController
      */
     public function store(Request $request)
     {
-          $validation = Validator::make($request->all(), [
-            'tagcode' => 'required|string',
+        $validation = Validator::make($request->all(), [
+
             'species' => 'required|string',
             'gender' => 'required|string',
             'estimated_age' => 'required|string',
             'health_status' => 'required|string',
             'rescue_id' => 'required|numeric',
-            'current_status' => 'required|string',
+            'current_status' => [
+                'required',
+                Rule::in(['rescued', 'under_treatment', 'adopted'])
+            ],
             'image' => 'required',
         ]);
 
@@ -44,28 +47,26 @@ class AnimalController extends BaseController
             return $this->error("Validation Error", $validation->errors(), 422);
         }
 
-        if ($request->hasFile('image'))
-        {
+        if ($request->hasFile('image')) {
             $imageName = time() . '.' . $request->image->extension();
 
             $request->image->move(public_path('AnimalImages'), $imageName);
-
         }
 
         $animal = Animal::create(
             [
-            'tagcode' => $request->tagcode,
-            'species' => $request->species,
-            'gender' => $request->gender,
-            'estimated_age' => $request->estimated_age,
-            'health_status' => $request->health_status,
-            'rescue_id' => $request->rescue_id,
-            'current_status' => $request->current_status,
-            'image' =>$imageName,
-        ]);
+
+                'species' => $request->species,
+                'gender' => $request->gender,
+                'estimated_age' => $request->estimated_age,
+                'health_status' => $request->health_status,
+                'rescue_id' => $request->rescue_id,
+                'current_status' => $request->current_status,
+                'image' => $imageName,
+            ]
+        );
 
         return $this->success($animal, "rescueCase updated successfully", 200);
-
     }
 
     /**
@@ -76,7 +77,6 @@ class AnimalController extends BaseController
         $animal = Animal::find($id);
         $result = new AnimalResource($animal);
         return $this->success($animal, "Each Animal data Show successfully", 201);
-
     }
 
     /**

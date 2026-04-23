@@ -17,9 +17,9 @@ return new class extends Migration
             $table->string('species');
             $table->string('gender');
             $table->string('estimated_age');
-            $table->string('health_status');
+            $table->text('health_status');
             $table->foreignId('rescue_id');
-            $table->string('current_status'); // rescued, under_treatment, adopted
+            $table->enum('current_status', ['rescued', 'under_treatment', 'adopted'])->default('rescued'); // rescued, under_treatment, adopted
             $table->string('image')->nullable();
             $table->timestamps();
         });

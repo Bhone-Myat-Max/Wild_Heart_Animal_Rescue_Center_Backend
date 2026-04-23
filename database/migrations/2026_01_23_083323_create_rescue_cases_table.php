@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('rescue_cases', function (Blueprint $table) {
 
             $table->id(); // rescue_case_id
+            $table->string('case_number')->unique();
             $table->string('case_title');
             $table->string('reported_by')->nullable();
             $table->string('location');

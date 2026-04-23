@@ -26,7 +26,6 @@ class RescueMissionRequest extends FormRequest
             'description' => 'required|string',
             'category' => 'required|in:emergency,medicine,facilities',
             'target_amount' => 'required|integer|min:1',
-            'raised_amount' => 'nullable|integer|min:0',
             'image_url' => 'nullable',
         ];
     }

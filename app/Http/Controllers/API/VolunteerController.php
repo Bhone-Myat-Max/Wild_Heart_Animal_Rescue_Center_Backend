@@ -30,7 +30,16 @@ class VolunteerController extends BaseController
     public function pendingVolunteer()
     {
         $volunteerdata = $this->VolunteerRepository->pendingVolunteer();
-        return $this->success($volunteerdata, 'Volunteer data success', 200, count($volunteerdata));
+        $result = VolunteerResource::collection($volunteerdata);
+        return $this->success($result, 'Volunteer data success', 200, count($volunteerdata));
+
+    }
+
+    public function index()
+    {
+        $volunteerdata = Volunteer::get();
+        $result = VolunteerResource::collection($volunteerdata);
+        return $this->success($result, 'Volunteer data success', 200, count($volunteerdata));
 
     }
 
@@ -43,7 +52,6 @@ class VolunteerController extends BaseController
             'skill' => 'required|string',
             'availability' => 'required|string',
             'phone' => 'required|string',
-            'status' => 'required|string',
             'image' => 'required'
         ]);
 
@@ -57,6 +65,7 @@ class VolunteerController extends BaseController
             $request->image->move(public_path('VolunteerImage'), $imageName);
 
         }
+        // dd($imageName);
 
         $Volunteer = Volunteer::create(
         [
@@ -64,7 +73,6 @@ class VolunteerController extends BaseController
             'skill' => $request->skill,
             'availability' => $request->availability,
             'phone' => $request->phone,
-            'status' =>$request->status,
             'image' =>$imageName,
         ]);
 
@@ -116,6 +124,8 @@ class VolunteerController extends BaseController
 
         return $this->success($Volunteer, "Volunteer updated successfully", 200);
     }
+
+    
 
     /**
      * Remove the specified resource from storage.

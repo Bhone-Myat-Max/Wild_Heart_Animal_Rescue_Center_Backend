@@ -62,6 +62,7 @@ public function login(Request $request)
             'name' => $user->name,
             'address' => $user->address,
             'status' => $user->status,
+            'availability_status' => $user->availability_status,
             'role' => $user->getRoleNames()->first(),
             'accessToken' => $token,
         ];

@@ -27,6 +27,7 @@ Route::apiResource('/users', UserController::class);
 //product
 Route::get('volunteers/accepted',[VolunteerController::class, 'acceptedVolunteer']);
 Route::get('volunteers/pending',[VolunteerController::class, 'pendingVolunteer']);
+Route::get('volunteers',[VolunteerController::class, 'index']);
 Route::get('volunteers/{id}',[VolunteerController::class, 'show']);
 Route::post('volunteers', [VolunteerController::class, 'store']);
 Route::post('volunteers/{id}',[VolunteerController::class, 'update']);
@@ -36,6 +37,8 @@ Route::delete('volunteers/{id}',[VolunteerController::class, 'delete']);
 
 // Route::apiResource('/volunteers', VolunteerController::class);
 Route::apiResource('/rescuecases', RescueCaseController::class);
+Route::put('rescuecase/{id}/complete',[RescueCaseController::class, 'complete']);
+
 Route::apiResource('/donations', DonationController::class);
 Route::apiResource('/rescue_assign', RescueAssignController::class);
 Route::apiResource('/animals', AnimalController::class);

@@ -11,7 +11,8 @@ class Volunteer extends Model
         'skill',
         'availability',
         'phone',
-        'status'
+        'status',
+        'image'
 
     ];
 }

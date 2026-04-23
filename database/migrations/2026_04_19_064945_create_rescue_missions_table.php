@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('description');
             $table->enum('category', ['emergency', 'medicine', 'facilities']);
             $table->integer('target_amount');
-            $table->integer('raised_amount');
+            $table->integer('raised_amount')->default(0);
             $table->string('image_url')->nullable();
             $table->enum('status', ['active', 'completed'])->default('active');
             $table->timestamps();
