@@ -22,7 +22,9 @@ use App\Http\Controllers\API\RescueMissionController;
 Route::post('/auth/login', [AuthController::class , 'login']);
 #User
 Route::apiResource('/users', UserController::class);
-
+Route::middleware('auth:api')->group(function () {
+    Route::put('/user/update-profile', [UserController::class, 'updateProfile']);
+});
 #Volunteer API
 //product
 Route::get('volunteers/accepted',[VolunteerController::class, 'acceptedVolunteer']);

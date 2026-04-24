@@ -27,15 +27,8 @@ class UserRequest extends FormRequest
             'email' => 'required|email|unique:users,email',
             'phone' => 'required|string|max:20',
             'password' => 'required|string|min:8',
-            'status' => [
-                'required',
-                Rule::in(['Active', 'Inactive',])
-            ],
             'address' => 'required|string',
-            'availability_status' => [
-                'required',
-                Rule::in(['Free', 'On Mission', 'Off Duty'])
-            ],
+           
         ];
     }
 }
